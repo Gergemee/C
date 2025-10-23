@@ -19,7 +19,7 @@ int main() {
 	// Здесь надо сделать рисование внутри массива.
 	int rectangle_x = 2; // Позиция по X
 	int rectangle_y = 4; // Позиция по Y
-	int rectangle_w = 5; // Ширина
+	int rectangle_w = 10; // Ширина
 	int rectangle_h = 6; // Высота
 	for (int y = rectangle_y; y < rectangle_y + rectangle_h; y++) {
 		for (int x = rectangle_x; x < rectangle_x + rectangle_w; x++) {
