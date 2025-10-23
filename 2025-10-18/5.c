@@ -1,9 +1,12 @@
-#include <stdio.h>
+#include <stdio.h> //printf
+#include <stdlib.h> //rand
+#include <time.h> //time
 // Задание констант через перечисляемый тип:
 enum {
 	HEIGHT = 20,
 	WIDTH  = 20
 };
+// Функция на заполнение всего массива определенным символом
 void image_fill(char image[HEIGHT][WIDTH], char filling) {
 	for (int y = 0; y < HEIGHT; y++) {
 		for (int x = 0; x < WIDTH; x++) {
@@ -11,7 +14,7 @@ void image_fill(char image[HEIGHT][WIDTH], char filling) {
 		}
 	}
 }
-
+// Функция для отрисовки прямоугольника
 void rect (char image[HEIGHT][WIDTH], char filling) {
 	int rectangle_x = 6; // Позиция по X
         int rectangle_y = 14; // Позиция по Y
@@ -23,7 +26,7 @@ void rect (char image[HEIGHT][WIDTH], char filling) {
                 }
         }
 }
-
+// Функция для отрисовки треугольника
 void triangle (char image[HEIGHT][WIDTH], char filling) {
 	int rectangle_x = 9; // Позиция по X
 	int rectangle_y = 9; // Позиция по Y
@@ -38,9 +41,10 @@ void triangle (char image[HEIGHT][WIDTH], char filling) {
 	}
 
 }
+//Функция длч открисовки круга
 void circle (char image[HEIGHT][WIDTH], char filling) {
-	int rectangle_x = 15; // Позиция по X
-	int rectangle_y = 4; // Позиция по Y
+	int rectangle_x = 16; // Позиция по X
+	int rectangle_y = 3; // Позиция по Y
 	int rectangle_h = 7; // Диаметр
 	for (int y = 0; y < HEIGHT; y++) {
 		for (int x = 0; x < WIDTH; x++) {
@@ -53,8 +57,25 @@ void circle (char image[HEIGHT][WIDTH], char filling) {
         	}
 	}
 }
+// Функция для открисовки символа в рандомном месте массива
+void image_fill_random(char image[HEIGHT][WIDTH],
+			int sx, int sy,
+			int w, int h,
+			int n,
+			char filling) {
+	for (int y = sy; y < sy + h; y++) {
+		for (int x = sx; x < sx + w; x++) {
+			if (rand() % n == 0) {
+				image[y][x] = filling;
+			}
+		}
+	}
+}
+
+
 int main() {
 	char image[HEIGHT][WIDTH];
+	srand( time(NULL) );
 	// Заполнение двумерного массива:
 	image_fill(image, ' ');
 	// Вывод прямоугольника
@@ -63,6 +84,17 @@ int main() {
 	triangle(image,'>');
 	// Вывод Круга
 	circle(image,'0');
+	// Вывод дождика
+	image_fill_random(image,
+			0, 0, WIDTH, HEIGHT,
+			8,
+			'.');
+	// Вывод земли
+	for (int g=HEIGHT-1;g<HEIGHT; g++) {
+		for (int gg=0; gg<WIDTH; gg++){
+			image[g][gg]='?';
+		}
+	}
 	// Вывод массива на экран:
 	for (int y = 0; y < HEIGHT; y++) {
 		for (int x = 0; x < WIDTH; x++) {
