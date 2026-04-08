@@ -2,7 +2,11 @@
 #include <stdlib.h>
 
 int main() {
+<<<<<<< HEAD
 	int f=80; //высота ёлки
+=======
+	int f=21; //высота ёлки
+>>>>>>> e52d884 (11-03-2026)
 	for (int a=0;a<f; a++){
 		int rd=rand()%f*2-3,rd1=rand()%f*2-3, rd2=rand()%f*2-3;
 		int s=1,sn=-1;
